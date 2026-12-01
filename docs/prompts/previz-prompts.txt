@@ -1,0 +1,53 @@
+PROMPTS DE «LO MÁS DIFÍCIL CON IA: LA CÁMARA» · VISTA PREVIA 3D CON CLAUDE, BLENDER Y HIGGSFIELD (@soydiegoosorio)
+CÓMO USARLOS: con Claude Code abierto, Blender instalado y Higgsfield conectado, pega el prompt principal y deja este archivo en tu carpeta.
+La vista previa (previz) la arma Claude en Blender, que es gratis. MAGI-2 (magi_2) la vuelve cine: solo trabaja en 1080p y cobra
+2,5 créditos por segundo, así que cada toma de 5 s = 12,5 créditos. Las 3 tomas de mi video costaron 37,5 créditos = 0,48 dólares.
+A MAGI-2 se le pasa la toma gris como video de referencia: copia el movimiento de la cámara y el orden de las cosas, y le pone el look de cine.
+
+==============================================================================
+PROMPT PRINCIPAL (para Claude)
+==============================================================================
+
+Quiero hacer un video con IA donde la cámara se mueva exactamente como yo quiero, usando una vista previa en 3D (previz) como en el cine. Mi idea: un camión futurista por una avenida de Nueva York al atardecer, en 3 tomas de 5 segundos: 1) toma aérea que baja siguiendo al camión, 2) toma de lado acompañándolo, conmigo manejando (usa mis 2 fotos de esta carpeta), 3) derrape en la esquina con un poco de humo. Hazlo así y muéstrame cada resultado: 1) Arma la vista previa en Blender con un script de Python: bloques grises sencillos para la calle, los edificios y los carros, y la cámara moviéndose como te dije. Renderiza cada toma como video vertical de 5 segundos (1080x1920) y muéstramelas. 2) Espera mi OK o mis cambios. 3) Pasa cada toma por MAGI-2 de Higgsfield (magi_2, 1080p, 9:16, sin audio) con la toma como video de referencia y el pedido del archivo de prompts, para que la vuelva cine sin cambiar el movimiento de la cámara. 4) Antes de generar dime cuántos créditos va a costar (MAGI-2 cobra 2,5 por segundo) y espera mi OK. 5) Cuando lleguen, ponlas lado a lado con la vista previa para comprobar que la cámara se mueve igual.
+
+==============================================================================
+PARA CONECTAR HIGGSFIELD (para Claude)
+==============================================================================
+
+Instala el CLI de Higgsfield con "npm install -g @higgsfield/cli" y ayúdame a iniciar sesión con "higgsfield auth login". Si falta Node.js, instálalo primero.
+
+==============================================================================
+PEDIDO BASE PARA MAGI-2 (va al inicio de cada toma)
+==============================================================================
+
+Turn this gray 3D previz into a photorealistic cinematic film shot. Keep EXACTLY the same camera movement, framing, timing and layout as the previz video: the same avenue, buildings, vehicles and their motion. A New York style city with tall stone and glass buildings at golden hour, warm low sunlight, yellow taxis, realistic reflections, cinematic color grading, 35 mm film look. No text, no logos.
+
+==============================================================================
+TOMA 1 · AÉREA
+==============================================================================
+
+Turn this gray 3D previz into a photorealistic cinematic film shot. Keep EXACTLY the same camera movement, framing, timing and layout as the previz video: the same avenue, buildings, vehicles and their motion. A New York style city with tall stone and glass buildings at golden hour, warm low sunlight, yellow taxis, realistic reflections, cinematic color grading, 35 mm film look. No text, no logos. An aerial drone shot descending over the busy avenue, following a futuristic angular stainless-steel electric pickup truck that drives forward among yellow taxis.
+
+==============================================================================
+TOMA 2 · DE LADO, CONTIGO MANEJANDO (con 2 fotos tuyas como referencia)
+==============================================================================
+
+Turn this gray 3D previz into a photorealistic cinematic film shot. Keep EXACTLY the same camera movement, framing, timing and layout as the previz video: the same avenue, buildings, vehicles and their motion. A New York style city with tall stone and glass buildings at golden hour, warm low sunlight, yellow taxis, realistic reflections, cinematic color grading, 35 mm film look. No text, no logos. A tracking shot alongside a futuristic angular stainless-steel electric pickup truck driving down the avenue. The driver, seen through the open side window, is the man of image 1 and image 2: same face, glasses and beard, wearing a white linen suit.
+(Cambia "the man of image 1 and image 2: same face, glasses and beard, wearing a white linen suit" por cómo eres tú.)
+
+==============================================================================
+TOMA 3 · DERRAPE EN LA ESQUINA
+==============================================================================
+
+Turn this gray 3D previz into a photorealistic cinematic film shot. Keep EXACTLY the same camera movement, framing, timing and layout as the previz video: the same avenue, buildings, vehicles and their motion. A New York style city with tall stone and glass buildings at golden hour, warm low sunlight, yellow taxis, realistic reflections, cinematic color grading, 35 mm film look. No text, no logos. The futuristic angular stainless-steel electric pickup truck drifts around the street corner at the intersection with a little tire smoke, parked yellow taxis, the camera low on the corner.
+
+==============================================================================
+TOMA EXTRA (opcional) · AL VOLANTE, DE CERCA
+==============================================================================
+
+Turn this gray 3D previz into a photorealistic cinematic film shot. Keep EXACTLY the same camera movement, framing, timing and layout as the previz video: the same avenue, buildings, vehicles and their motion. A New York style city with tall stone and glass buildings at golden hour, warm low sunlight, yellow taxis, realistic reflections, cinematic color grading, 35 mm film look. No text, no logos. Inside the futuristic pickup truck: a close-up of the driver seen from the passenger seat. He is exactly the man of image 1 and image 2: the same face, glasses, short hair and trimmed beard, wearing a white linen suit and a white shirt, both hands on the steering wheel, calm and confident. City buildings pass behind him through the window in warm golden light.
+Nota: es la más difícil. Las caras de cerca son lo primero que se nota hecho con IA; en mi video la dejé por fuera.
+
+Ejemplos de comando (Claude los arma solo):
+higgsfield generate create magi_2 --video toma1.mp4 --prompt "<pedido base + toma 1>" --duration 5 --resolution 1080p --aspect_ratio 9:16 --generate_audio false --wait
+higgsfield generate create magi_2 --video toma2.mp4 --image-references foto1.png --image-references foto2.png --prompt "<pedido base + toma 2>" --duration 5 --resolution 1080p --aspect_ratio 9:16 --generate_audio false --wait
